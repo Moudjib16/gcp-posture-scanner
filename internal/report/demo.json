@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "tool": "gcp-posture-scanner",
+  "tool_version": "0.1.0",
+  "project_id": "demo-project",
+  "generated_at": "2026-12-19T10:30:00Z",
+  "summary": {
+    "critical": 4,
+    "high": 2,
+    "medium": 3,
+    "low": 0,
+    "total": 9
+  },
+  "rule_errors": [],
+  "findings": [
+    {
+      "rule_id": "FW-001",
+      "title": "SSH port 22 open to the internet",
+      "severity": "critical",
+      "resource": "//compute.googleapis.com/projects/demo-project/global/firewalls/demo-allow-ssh",
+      "detail": "0.0.0.0/0 -> tcp:22 on enabled ingress firewall rule \"demo-allow-ssh\"",
+      "remediation": "Restrict sourceRanges to trusted office/VPN CIDRs or use Identity-Aware Proxy (IAP) TCP forwarding.",
+      "docs": "https://cloud.google.com/vpc/docs/firewalls"
+    },
+    {
+      "rule_id": "FW-002",
+      "title": "RDP port 3389 open to the internet",
+      "severity": "critical",
+      "resource": "//compute.googleapis.com/projects/demo-project/global/firewalls/demo-allow-rdp",
+      "detail": "0.0.0.0/0 -> tcp:3389 on enabled ingress firewall rule \"demo-allow-rdp\"",
+      "remediation": "Remove 0.0.0.0/0 access to port 3389 and tunnel RDP over IAP or a private VPN.",
+      "docs": "https://cloud.google.com/vpc/docs/firewalls"
+    },
+    {
+      "rule_id": "FW-003",
+      "title": "Database port open to the internet",
+      "severity": "critical",
+      "resource": "//compute.googleapis.com/projects/demo-project/global/firewalls/demo-allow-mysql",
+      "detail": "0.0.0.0/0 -> tcp:3306 on enabled ingress firewall rule \"demo-allow-mysql\"",
+      "remediation": "Restrict database ingress to internal VPC subnets or application service accounts only.",
+      "docs": "https://cloud.google.com/vpc/docs/firewalls"
+    },
+    {
+      "rule_id": "GCS-001",
+      "title": "Cloud Storage bucket is publicly accessible",
+      "severity": "critical",
+      "resource": "//storage.googleapis.com/demo-project-public-assets",
+      "detail": "allUsers holds roles/storage.objectViewer on the bucket",
+      "remediation": "Remove allUsers and allAuthenticatedUsers bindings unless the bucket intentionally hosts public static assets.",
+      "docs": "https://cloud.google.com/storage/docs/access-control/iam"
+    },
+    {
+      "rule_id": "IAM-001",
+      "title": "User or group holds primitive owner/editor role",
+      "severity": "high",
+      "resource": "//cloudresourcemanager.googleapis.com/projects/demo-project",
+      "detail": "user:developer@example.com holds roles/editor",
+      "remediation": "Replace roles/owner and roles/editor with least-privilege predefined or custom roles.",
+      "docs": "https://cloud.google.com/iam/docs/understanding-roles"
+    },
+    {
+      "rule_id": "IAM-003",
+      "title": "Service account holds primitive owner/editor role",
+      "severity": "high",
+      "resource": "//cloudresourcemanager.googleapis.com/projects/demo-project",
+      "detail": "serviceAccount:demo-app@demo-project.iam.gserviceaccount.com holds roles/editor",
+      "remediation": "Grant the service account only the specific predefined roles its workload requires.",
+      "docs": "https://cloud.google.com/iam/docs/best-practices-service-accounts"
+    },
+    {
+      "rule_id": "GCS-002",
+      "title": "Uniform bucket-level access is disabled",
+      "severity": "medium",
+      "resource": "//storage.googleapis.com/demo-project-public-assets",
+      "detail": "iamConfiguration.uniformBucketLevelAccess.enabled is false",
+      "remediation": "Enable uniform bucket-level access so legacy ACLs cannot grant hidden permissions.",
+      "docs": "https://cloud.google.com/storage/docs/uniform-bucket-level-access"
+    },
+    {
+      "rule_id": "LOG-001",
+      "title": "Cloud Audit Logs Data Access config is not configured",
+      "severity": "medium",
+      "resource": "//cloudresourcemanager.googleapis.com/projects/demo-project",
+      "detail": "project IAM policy has no auditConfigs entries",
+      "remediation": "Configure Data Access audit logs for sensitive services (for example, allServices or storage.googleapis.com).",
+      "docs": "https://cloud.google.com/logging/docs/audit/configure-data-access"
+    },
+    {
+      "rule_id": "NET-001",
+      "title": "Default VPC network still exists with subnets",
+      "severity": "medium",
+      "resource": "//compute.googleapis.com/projects/demo-project/global/networks/default",
+      "detail": "default VPC network exists with 3 active subnet(s)",
+      "remediation": "Replace the default VPC with a custom-mode VPC and explicit least-privilege firewall rules.",
+      "docs": "https://cloud.google.com/vpc/docs/vpc#default-network"
+    }
+  ]
+}

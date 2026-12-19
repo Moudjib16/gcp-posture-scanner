@@ -1,0 +1,31 @@
+# Binaries
+/posture
+/posture.exe
+*.exe
+
+# Go test & coverage artifacts
+coverage.out
+coverage.html
+
+# GCP credentials & keys (do NOT ignore *.json globally - testdata/ needs fixtures)
+*-key.json
+*credentials*.json
+application_default_credentials.json
+.env
+.env.*
+
+# Terraform state & local files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash.log
+
+# Generated scan reports in repo root
+/report.json
+/report.html
+/demo-report.json
+/demo-report.html
+/scan-before.*
+/scan-after.*
