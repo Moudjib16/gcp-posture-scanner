@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "name": "demo-public-bucket",
+      "iamConfiguration": {
+        "uniformBucketLevelAccess": {
+          "enabled": false
+        }
+      }
+    },
+    {
+      "name": "demo-private-bucket",
+      "iamConfiguration": {
+        "uniformBucketLevelAccess": {
+          "enabled": true
+        }
+      }
+    }
+  ]
+}
