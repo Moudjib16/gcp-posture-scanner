@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "name": "allow-ssh-public",
+      "direction": "INGRESS",
+      "disabled": false,
+      "sourceRanges": ["0.0.0.0/0"],
+      "allowed": [{ "IPProtocol": "tcp", "ports": ["22"] }]
+    },
+    {
+      "name": "allow-rdp-ipv6",
+      "direction": "INGRESS",
+      "disabled": false,
+      "sourceRanges": ["::/0"],
+      "allowed": [{ "IPProtocol": "tcp", "ports": ["3389"] }]
+    },
+    {
+      "name": "allow-db-range",
+      "direction": "INGRESS",
+      "disabled": false,
+      "sourceRanges": ["0.0.0.0/0"],
+      "allowed": [{ "IPProtocol": "tcp", "ports": ["3306", "5400-5500"] }]
+    },
+    {
+      "name": "allow-ssh-disabled",
+      "direction": "INGRESS",
+      "disabled": true,
+      "sourceRanges": ["0.0.0.0/0"],
+      "allowed": [{ "IPProtocol": "tcp", "ports": ["22"] }]
+    },
+    {
+      "name": "allow-ssh-private",
+      "direction": "INGRESS",
+      "disabled": false,
+      "sourceRanges": ["10.0.0.0/8"],
+      "allowed": [{ "IPProtocol": "tcp", "ports": ["22"] }]
+    },
+    {
+      "name": "egress-all",
+      "direction": "EGRESS",
+      "disabled": false,
+      "sourceRanges": ["0.0.0.0/0"],
+      "allowed": [{ "IPProtocol": "all" }]
+    }
+  ]
+}
