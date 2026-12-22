@@ -1,0 +1,19 @@
+{
+  "keys": [
+    {
+      "name": "projects/demo-project/serviceAccounts/app@demo-project.iam.gserviceaccount.com/keys/old-key-1",
+      "keyType": "USER_MANAGED",
+      "validAfterTime": "2026-06-01T00:00:00Z"
+    },
+    {
+      "name": "projects/demo-project/serviceAccounts/app@demo-project.iam.gserviceaccount.com/keys/fresh-key-2",
+      "keyType": "USER_MANAGED",
+      "validAfterTime": "2026-12-01T00:00:00Z"
+    },
+    {
+      "name": "projects/demo-project/serviceAccounts/app@demo-project.iam.gserviceaccount.com/keys/system-key-3",
+      "keyType": "SYSTEM_MANAGED",
+      "validAfterTime": "2024-01-01T00:00:00Z"
+    }
+  ]
+}
