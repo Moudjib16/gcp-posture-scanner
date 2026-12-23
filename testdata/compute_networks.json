@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "name": "default",
+      "subnetworks": [
+        "https://www.googleapis.com/compute/v1/projects/demo-project/regions/us-central1/subnetworks/default",
+        "https://www.googleapis.com/compute/v1/projects/demo-project/regions/europe-west1/subnetworks/default"
+      ]
+    },
+    {
+      "name": "custom-vpc",
+      "subnetworks": [
+        "https://www.googleapis.com/compute/v1/projects/demo-project/regions/europe-west1/subnetworks/app-subnet"
+      ]
+    }
+  ]
+}
