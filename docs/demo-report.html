@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCP Posture Report — demo-project</title>
+<style>
+  :root { --bg: #f7f8fa; --card: #ffffff; --border: #e2e6ec; --text: #1c2430; --muted: #5b6676; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1rem; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header { margin-bottom: 1.5rem; }
+  h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1.75rem; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1rem; }
+  .stat .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .stat .num { font-size: 1.6rem; font-weight: 700; margin-top: 0.15rem; }
+  .sev-critical { color: #b91c1c; }
+  .sev-high { color: #c2410c; }
+  .sev-medium { color: #a16207; }
+  .sev-low { color: #1d4ed8; }
+  .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+  .badge.sev-critical { background: #fee2e2; color: #991b1b; }
+  .badge.sev-high { background: #ffedd5; color: #9a3412; }
+  .badge.sev-medium { background: #fef3c7; color: #854d0e; }
+  .badge.sev-low { background: #dbeafe; color: #1e40af; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 0.85rem; }
+  .card-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+  .rule-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; color: var(--muted); }
+  .title { font-weight: 600; }
+  .row { margin: 0.3rem 0; font-size: 0.92rem; }
+  .row strong { color: var(--muted); font-weight: 600; }
+  code { background: #f1f3f6; padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.85rem; word-break: break-all; }
+  .clean { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 1rem 1.25rem; border-radius: 6px; }
+  .err-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 0.85rem 1.1rem; margin-bottom: 1.5rem; }
+  .err-box h2 { margin: 0 0 0.5rem; font-size: 1rem; color: #991b1b; }
+  .err-box ul { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GCP Security Posture Report</h1>
+    <div class="meta">Project: <strong>demo-project</strong> &middot; Generated: 2026-12-26 11:00:24 UTC &middot; gcp-posture-scanner 0.1.0</div>
+  </header>
+
+  <section class="summary">
+    <div class="stat"><div class="label">Critical</div><div class="num sev-critical">4</div></div>
+    <div class="stat"><div class="label">High</div><div class="num sev-high">2</div></div>
+    <div class="stat"><div class="label">Medium</div><div class="num sev-medium">3</div></div>
+    <div class="stat"><div class="label">Low</div><div class="num sev-low">0</div></div>
+    <div class="stat"><div class="label">Total</div><div class="num">9</div></div>
+  </section>
+
+  
+
+  <section>
+    <h2>Findings</h2>
+    
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-critical">CRITICAL</span>
+          <span class="rule-id">FW-001</span>
+          <span class="title">SSH port 22 open to the internet</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//compute.googleapis.com/projects/demo-project/global/firewalls/demo-allow-ssh</code></div>
+        <div class="row"><strong>Detail:</strong> 0.0.0.0/0 -&gt; tcp:22 on enabled ingress firewall rule &#34;demo-allow-ssh&#34;</div>
+        <div class="row"><strong>Remediation:</strong> Restrict sourceRanges to trusted office/VPN CIDRs or use Identity-Aware Proxy (IAP) TCP forwarding.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/vpc/docs/firewalls" target="_blank" rel="noopener noreferrer">https://cloud.google.com/vpc/docs/firewalls</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-critical">CRITICAL</span>
+          <span class="rule-id">FW-002</span>
+          <span class="title">RDP port 3389 open to the internet</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//compute.googleapis.com/projects/demo-project/global/firewalls/demo-allow-rdp</code></div>
+        <div class="row"><strong>Detail:</strong> 0.0.0.0/0 -&gt; tcp:3389 on enabled ingress firewall rule &#34;demo-allow-rdp&#34;</div>
+        <div class="row"><strong>Remediation:</strong> Remove 0.0.0.0/0 access to port 3389 and tunnel RDP over IAP or a private VPN.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/vpc/docs/firewalls" target="_blank" rel="noopener noreferrer">https://cloud.google.com/vpc/docs/firewalls</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-critical">CRITICAL</span>
+          <span class="rule-id">FW-003</span>
+          <span class="title">Database port open to the internet</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//compute.googleapis.com/projects/demo-project/global/firewalls/demo-allow-mysql</code></div>
+        <div class="row"><strong>Detail:</strong> 0.0.0.0/0 -&gt; tcp:3306 on enabled ingress firewall rule &#34;demo-allow-mysql&#34;</div>
+        <div class="row"><strong>Remediation:</strong> Restrict database ingress to internal VPC subnets or application service accounts only.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/vpc/docs/firewalls" target="_blank" rel="noopener noreferrer">https://cloud.google.com/vpc/docs/firewalls</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-critical">CRITICAL</span>
+          <span class="rule-id">GCS-001</span>
+          <span class="title">Cloud Storage bucket is publicly accessible</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//storage.googleapis.com/demo-project-public-assets</code></div>
+        <div class="row"><strong>Detail:</strong> allUsers holds roles/storage.objectViewer on the bucket</div>
+        <div class="row"><strong>Remediation:</strong> Remove allUsers and allAuthenticatedUsers bindings unless the bucket intentionally hosts public static assets.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/storage/docs/access-control/iam" target="_blank" rel="noopener noreferrer">https://cloud.google.com/storage/docs/access-control/iam</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-high">HIGH</span>
+          <span class="rule-id">IAM-001</span>
+          <span class="title">User or group holds primitive owner/editor role</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//cloudresourcemanager.googleapis.com/projects/demo-project</code></div>
+        <div class="row"><strong>Detail:</strong> user:developer@example.com holds roles/editor</div>
+        <div class="row"><strong>Remediation:</strong> Replace roles/owner and roles/editor with least-privilege predefined or custom roles.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/iam/docs/understanding-roles" target="_blank" rel="noopener noreferrer">https://cloud.google.com/iam/docs/understanding-roles</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-high">HIGH</span>
+          <span class="rule-id">IAM-003</span>
+          <span class="title">Service account holds primitive owner/editor role</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//cloudresourcemanager.googleapis.com/projects/demo-project</code></div>
+        <div class="row"><strong>Detail:</strong> serviceAccount:demo-app@demo-project.iam.gserviceaccount.com holds roles/editor</div>
+        <div class="row"><strong>Remediation:</strong> Grant the service account only the specific predefined roles its workload requires.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/iam/docs/best-practices-service-accounts" target="_blank" rel="noopener noreferrer">https://cloud.google.com/iam/docs/best-practices-service-accounts</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-medium">MEDIUM</span>
+          <span class="rule-id">GCS-002</span>
+          <span class="title">Uniform bucket-level access is disabled</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//storage.googleapis.com/demo-project-public-assets</code></div>
+        <div class="row"><strong>Detail:</strong> iamConfiguration.uniformBucketLevelAccess.enabled is false</div>
+        <div class="row"><strong>Remediation:</strong> Enable uniform bucket-level access so legacy ACLs cannot grant hidden permissions.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/storage/docs/uniform-bucket-level-access" target="_blank" rel="noopener noreferrer">https://cloud.google.com/storage/docs/uniform-bucket-level-access</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-medium">MEDIUM</span>
+          <span class="rule-id">LOG-001</span>
+          <span class="title">Cloud Audit Logs Data Access config is not configured</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//cloudresourcemanager.googleapis.com/projects/demo-project</code></div>
+        <div class="row"><strong>Detail:</strong> project IAM policy has no auditConfigs entries</div>
+        <div class="row"><strong>Remediation:</strong> Configure Data Access audit logs for sensitive services (for example, allServices or storage.googleapis.com).</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/logging/docs/audit/configure-data-access" target="_blank" rel="noopener noreferrer">https://cloud.google.com/logging/docs/audit/configure-data-access</a></div>
+      </article>
+      
+      <article class="card">
+        <div class="card-head">
+          <span class="badge sev-medium">MEDIUM</span>
+          <span class="rule-id">NET-001</span>
+          <span class="title">Default VPC network still exists with subnets</span>
+        </div>
+        <div class="row"><strong>Resource:</strong> <code>//compute.googleapis.com/projects/demo-project/global/networks/default</code></div>
+        <div class="row"><strong>Detail:</strong> default VPC network exists with 3 active subnet(s)</div>
+        <div class="row"><strong>Remediation:</strong> Replace the default VPC with a custom-mode VPC and explicit least-privilege firewall rules.</div>
+        <div class="row"><strong>Reference:</strong> <a href="https://cloud.google.com/vpc/docs/vpc#default-network" target="_blank" rel="noopener noreferrer">https://cloud.google.com/vpc/docs/vpc#default-network</a></div>
+      </article>
+      
+    
+  </section>
+
+  <footer>
+    Generated by gcp-posture-scanner 0.1.0 (read-only scan). This report reflects a point-in-time check of 10 baseline rules and is not a formal compliance certification.
+  </footer>
+</div>
+</body>
+</html>
